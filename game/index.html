@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p>Two paintings. Seven quiet lies.</p>
+      </div>
+    </div>
+    <div id="level-card">
+      <div id="level-kicker">Gallery 1 of 6</div>
+      <div id="level-name">Harbor Dawn</div>
+      <div id="level-dots" aria-label="Gallery select"></div>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Streak</label><strong id="streak">×1</strong></div>
+      <div class="stat"><label>Mistakes</label><strong id="mistakes">0</strong></div>
+    </div>
+  </header>
+
+  <section id="hud">
+    <div id="counter" aria-live="polite">
+      <span id="remaining">7</span>
+      <span class="counter-label">differences<br>remain</span>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div id="timer-wrap">
+      <div id="timer-row"><span>⏳ Gallery light</span><strong id="timer">2:30</strong></div>
+      <div id="timer-track"><div id="timer-bar"></div></div>
+      <div id="message" aria-live="polite">Click either painting where the twins disagree.</div>
+    </div>
+    <div id="controls">
+      <button id="hint-btn" type="button">💡 Hint <span id="hints-left">3</span></button>
+      <button id="pause-btn" type="button">⏸ Pause</button>
+      <button id="restart-btn" type="button">↺ Restart</button>
+      <button id="sound-btn" type="button">🔊 Sound</button>
+    </div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-frame">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-sub">the painter's first light</span></figcaption>
+      <canvas id="panel-a" width="560" height="420" aria-label="Original painting"></canvas>
+    </figure>
+    <div id="vs" aria-hidden="true">≠</div>
+    <figure class="panel-frame">
+      <figcaption><span class="panel-tag twin">The Twin</span><span class="panel-sub">seven details quietly changed</span></figcaption>
+      <canvas id="panel-b" width="560" height="420" aria-label="Twin painting with differences"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-kicker">Gallery complete</div>
+        <h2 id="overlay-title">Every lie found</h2>
+        <div id="overlay-stars">★★★</div>
+        <p id="overlay-text"></p>
+        <div id="overlay-actions">
+          <button id="overlay-primary" type="button">Next gallery →</button>
+          <button id="overlay-secondary" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <span><kbd>Click</kbd> mark a difference</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>←↑↓→</kbd> move reticle</span>
+    <span><kbd>Tab</kbd> switch panel</span>
+    <span><kbd>Enter</kbd> mark</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>R</kbd> restart</span>
+    <span class="footer-note">Wrong marks cost 5 seconds of light.</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
